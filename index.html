@@ -2,183 +2,2047 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111827">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
 <title>Bible Master</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(160deg,#0f172a,#312e81);color:#172033;min-height:100vh}
-.app{width:min(720px,100%);margin:auto;padding:12px}.hero{text-align:center;color:#fff;padding:24px 8px 14px}
-.hero h1{margin:0;font-size:clamp(2rem,9vw,3rem)}.hero p{margin:7px;color:#ddd6fe}
-.card{background:#fff;border-radius:24px;padding:20px;margin:8px 0;box-shadow:0 15px 45px #0005}
-h2{margin-top:0}label{display:block;font-weight:700;margin-top:14px}
-input,select,button{font:inherit}input,select{width:100%;padding:14px;border:2px solid #cbd5e1;border-radius:13px;margin:7px 0 12px;background:#fff}
-button{width:100%;padding:14px;border:0;border-radius:14px;margin:6px 0;background:#7c3aed;color:#fff;font-weight:800;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-button.secondary{background:#e2e8f0;color:#172033}.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
-.levels button{margin:0;background:#e2e8f0;color:#172033}.levels button.sel{background:#7c3aed;color:#fff}
-.info{background:#eef2ff;padding:13px;border-radius:13px;margin:12px 0}.small{font-size:.9rem;color:#64748b}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px}.badge{background:#ede9fe;color:#5b21b6;padding:7px 10px;border-radius:99px;font-size:.85rem;font-weight:800}
-.timer{background:#f1f5f9;padding:8px 11px;border-radius:10px;font-weight:900}.timer.warn{background:#fee2e2;color:#991b1b}
-.bar{height:9px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:14px 0}.bar div{height:100%;background:#7c3aed}
-.option{text-align:left;background:#f8fafc;color:#172033;border:2px solid #e2e8f0}.option:disabled{opacity:.9}
-.hidden{display:none!important}.practice{background:#fef3c7;border-left:5px solid #f59e0b;padding:12px;border-radius:10px}
-.score{text-align:center;font-size:3rem;font-weight:900}.review{border-top:1px solid #e2e8f0;padding:12px 0}
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #111827, #312e81);
+        min-height: 100vh;
+        color: #172033;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 700px;
+        margin: auto;
+        padding: 15px;
+    }
+
+    .title {
+        text-align: center;
+        color: white;
+        padding: 25px 10px;
+    }
+
+    .title h1 {
+        margin: 0;
+        font-size: 42px;
+    }
+
+    .title p {
+        margin-top: 8px;
+        color: #ddd6fe;
+    }
+
+    .card {
+        background: white;
+        border-radius: 20px;
+        padding: 22px;
+        box-shadow: 0 10px 35px rgba(0,0,0,0.35);
+        margin-bottom: 15px;
+    }
+
+    label {
+        display: block;
+        font-weight: bold;
+        margin-top: 15px;
+    }
+
+    input,
+    select {
+        width: 100%;
+        padding: 14px;
+        margin-top: 7px;
+        border: 2px solid #d1d5db;
+        border-radius: 10px;
+        font-size: 16px;
+    }
+
+    button {
+        width: 100%;
+        padding: 15px;
+        margin-top: 10px;
+        border: none;
+        border-radius: 12px;
+        background: #7c3aed;
+        color: white;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    button:active {
+        transform: scale(0.98);
+    }
+
+    .secondary {
+        background: #e5e7eb;
+        color: #111827;
+    }
+
+    .levels {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 7px;
+        margin-top: 8px;
+    }
+
+    .levels button {
+        margin: 0;
+        background: #e5e7eb;
+        color: #111827;
+    }
+
+    .levels button.selected {
+        background: #7c3aed;
+        color: white;
+    }
+
+    .game-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .badge {
+        background: #ede9fe;
+        color: #5b21b6;
+        padding: 8px 12px;
+        border-radius: 20px;
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .timer {
+        background: #f1f5f9;
+        padding: 9px 12px;
+        border-radius: 10px;
+        font-weight: bold;
+    }
+
+    .timer.warning {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .progress {
+        height: 8px;
+        background: #e5e7eb;
+        border-radius: 10px;
+        margin: 15px 0;
+        overflow: hidden;
+    }
+
+    .progress-bar {
+        height: 100%;
+        width: 0%;
+        background: #7c3aed;
+    }
+
+    .answer {
+        text-align: left;
+        background: #f8fafc;
+        color: #111827;
+        border: 2px solid #e5e7eb;
+    }
+
+    .answer.correct {
+        background: #dcfce7;
+        border-color: #16a34a;
+    }
+
+    .answer.wrong {
+        background: #fee2e2;
+        border-color: #dc2626;
+    }
+
+    .feedback {
+        margin-top: 15px;
+        padding: 15px;
+        border-radius: 12px;
+        background: #eef2ff;
+    }
+
+    .practice {
+        margin-top: 12px;
+        padding: 12px;
+        background: #fef3c7;
+        border-left: 5px solid #f59e0b;
+        border-radius: 8px;
+    }
+
+    .score {
+        text-align: center;
+        font-size: 55px;
+        font-weight: bold;
+    }
+
+    .celebration {
+        text-align: center;
+        font-size: 25px;
+        margin: 15px 0;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .small {
+        color: #64748b;
+        font-size: 14px;
+    }
+
+    @media (max-width: 500px) {
+        .title h1 {
+            font-size: 32px;
+        }
+
+        .card {
+            padding: 17px;
+        }
+
+        button {
+            padding: 16px;
+        }
+    }
 </style>
 </head>
+
 <body>
-<div class="app">
-<div class="hero"><h1>BIBLE MASTER</h1><p>LEARN • UNDERSTAND • LIVE</p></div>
 
-<section id="home" class="card">
-<h2>Welcome, Bible Master</h2>
-<p>Test your Bible knowledge, understand Scripture, and practise God's Word.</p>
-<label>Your name</label><input id="playerName" placeholder="Enter your name" autocomplete="name">
-<label>Game intensity</label>
-<div class="levels" id="levels">
-<button type="button" data-level="1">1</button><button type="button" data-level="2">2</button>
-<button type="button" data-level="3">3</button><button type="button" data-level="4">4</button>
-<button type="button" data-level="5">5</button>
+<div class="container">
+
+    <div class="title">
+        <h1>BIBLE MASTER</h1>
+        <p>LEARN • UNDERSTAND • LIVE</p>
+    </div>
+
+
+    <!-- HOME -->
+    <div id="homeScreen" class="card">
+
+        <h2>Welcome, Bible Master</h2>
+
+        <p>
+            Test your Bible knowledge and learn how to put God's
+            Word into practice.
+        </p>
+
+        <label>Your name</label>
+
+        <input
+            id="playerName"
+            type="text"
+            placeholder="Enter your name"
+        >
+
+
+        <label>Game intensity</label>
+
+        <div class="levels">
+
+            <button type="button" class="level selected" data-level="1">
+                1
+            </button>
+
+            <button type="button" class="level" data-level="2">
+                2
+            </button>
+
+            <button type="button" class="level" data-level="3">
+                3
+            </button>
+
+            <button type="button" class="level" data-level="4">
+                4
+            </button>
+
+            <button type="button" class="level" data-level="5">
+                5
+            </button>
+
+        </div>
+
+        <p class="small">
+            1 = Beginner &nbsp; | &nbsp;
+            5 = Bible Scholar
+        </p>
+
+
+        <label>Game time</label>
+
+        <select id="gameTime">
+
+            <option value="40">40 minutes</option>
+            <option value="50">50 minutes</option>
+            <option value="60" selected>60 minutes</option>
+            <option value="70">70 minutes</option>
+            <option value="80">80 minutes</option>
+            <option value="90">90 minutes</option>
+
+        </select>
+
+
+        <div class="feedback">
+
+            <strong>[TIMED]</strong>
+
+            <br><br>
+
+            The timer controls the whole game.
+
+            <br>
+
+            You will receive a warning when only
+            25% of your original time remains.
+
+        </div>
+
+
+        <!-- IMPORTANT: SIMPLE BUTTON -->
+        <button type="button" id="startButton">
+            START GAME
+        </button>
+
+
+        <button
+            type="button"
+            class="secondary"
+            id="howButton">
+            HOW TO PLAY
+        </button>
+
+    </div>
+
+
+    <!-- HOW TO PLAY -->
+    <div id="howScreen" class="card hidden">
+
+        <h2>How To Play</h2>
+
+        <ol>
+            <li>Enter your name.</li>
+            <li>Select an intensity from 1–5.</li>
+            <li>Select 40–90 minutes.</li>
+            <li>Press START GAME.</li>
+            <li>Answer the questions.</li>
+            <li>Read the explanation after every answer.</li>
+            <li>Try to complete all 50 questions.</li>
+        </ol>
+
+        <p>
+            The purpose is not only to know Scripture,
+            but to practise God's Word.
+        </p>
+
+        <button
+            type="button"
+            class="secondary"
+            id="backButton">
+            BACK
+        </button>
+
+    </div>
+
+
+    <!-- GAME -->
+    <div id="gameScreen" class="card hidden">
+
+        <div class="game-top">
+
+            <span id="category" class="badge">
+                Bible
+            </span>
+
+            <span id="timer" class="timer">
+                60:00
+            </span>
+
+        </div>
+
+
+        <p id="questionNumber" class="small">
+            Question 1/50
+        </p>
+
+
+        <div class="progress">
+            <div
+                id="progressBar"
+                class="progress-bar">
+            </div>
+        </div>
+
+
+        <h2 id="questionText">
+            Question
+        </h2>
+
+
+        <div id="answers"></div>
+
+
+        <div
+            id="feedback"
+            class="feedback hidden">
+        </div>
+
+
+        <button
+            type="button"
+            id="nextButton"
+            class="hidden">
+            NEXT QUESTION
+        </button>
+
+    </div>
+
+
+    <!-- RESULTS -->
+    <div id="resultScreen" class="card hidden">
+
+        <h2>GAME RESULTS</h2>
+
+        <div
+            id="celebration"
+            class="celebration">
+        </div>
+
+
+        <div
+            id="score"
+            class="score">
+            0/0
+        </div>
+
+
+        <h2
+            id="percentage"
+            style="text-align:center;">
+            0%
+        </h2>
+
+
+        <div
+            id="resultMessage"
+            class="feedback">
+        </div>
+
+
+        <button
+            type="button"
+            id="playAgain">
+            PLAY AGAIN
+        </button>
+
+
+        <button
+            type="button"
+            class="secondary"
+            id="homeButton">
+            MAIN MENU
+        </button>
+
+    </div>
+
 </div>
-<p class="small">1 = Bible basics • 5 = Bible Scholar</p>
-<label>Whole-game time</label><select id="minutes"></select>
-<div class="info"><b>[TIMED]</b> One timer controls the entire quiz. Warning at 25% remaining. Up to 50 questions.</div>
-<button type="button" id="startGame">START GAME</button>
-<button type="button" class="secondary" id="leaderboardButton">LEADERBOARD</button>
-<button type="button" class="secondary" id="howButton">HOW TO PLAY</button>
-</section>
 
-<section id="quiz" class="card hidden">
-<div class="top"><span class="badge" id="topic"></span><span class="timer" id="timer">00:00</span></div>
-<p class="small" id="count"></p><div class="bar"><div id="progress"></div></div>
-<h2 id="question"></h2><div id="options"></div>
-<div id="feedback" class="info hidden"></div>
-<button type="button" id="nextQuestion" class="hidden">NEXT QUESTION</button>
-</section>
-
-<section id="results" class="card hidden">
-<h2>RESULTS</h2><div id="celebration"></div><div class="score" id="score"></div>
-<p id="grade" style="text-align:center"></p><div class="info" id="stats"></div>
-<button type="button" id="again">PLAY AGAIN</button>
-<button type="button" class="secondary" id="mainMenu">MAIN MENU</button>
-</section>
-
-<section id="leaderboard" class="card hidden">
-<h2>LEADERBOARD</h2><div id="board"></div>
-<button type="button" class="secondary" id="backFromBoard">BACK</button>
-</section>
-
-<section id="how" class="card hidden">
-<h2>HOW TO PLAY</h2>
-<ul><li>Choose intensity 1–5.</li><li>Choose 40–90 minutes.</li><li>One timer runs for the whole game.</li>
-<li>Answer up to 50 questions.</li><li>At 25% remaining you receive a warning.</li>
-<li>After each answer you see the correct answer, explanation and Scripture reference.</li></ul>
-<div class="info">The goal is not only to know Scripture but to practise God's Word.</div>
-<button type="button" class="secondary" id="backFromHow">BACK</button>
-</section>
-</div>
 
 <script>
-"use strict";
-const QUESTIONS = [{"topic": "Bible Knowledge", "q": "What is the first book of the Bible?", "options": ["Exodus", "Genesis", "Matthew", "Psalms"], "answer": 1, "explanation": "Genesis begins the Bible and tells of creation and the early history of God's people.", "reference": "Genesis 1:1", "level": 1}, {"topic": "Bible Knowledge", "q": "Who built the ark before the great flood?", "options": ["Abraham", "Moses", "Noah", "David"], "answer": 2, "explanation": "God instructed Noah to build an ark, and Noah obeyed.", "reference": "Genesis 6–9", "level": 1}, {"topic": "Jesus", "q": "Where was Jesus born?", "options": ["Nazareth", "Jerusalem", "Bethlehem", "Bethany"], "answer": 2, "explanation": "Jesus was born in Bethlehem in Judea.", "reference": "Matthew 2:1; Micah 5:2", "level": 1}, {"topic": "Bible Knowledge", "q": "Who led Israel out of Egypt?", "options": ["Joshua", "Moses", "Samuel", "Elijah"], "answer": 1, "explanation": "God called Moses to lead Israel out of slavery in Egypt.", "reference": "Exodus 3–14", "level": 1}, {"topic": "Bible Knowledge", "q": "Who defeated Goliath?", "options": ["David", "Saul", "Jonathan", "Samson"], "answer": 0, "explanation": "David trusted God and defeated Goliath with a sling and a stone.", "reference": "1 Samuel 17", "level": 1}, {"topic": "Jesus", "q": "Who baptized Jesus?", "options": ["Peter", "John the Baptist", "James", "Andrew"], "answer": 1, "explanation": "John the Baptist baptized Jesus in the Jordan River.", "reference": "Matthew 3:13–17", "level": 1}, {"topic": "Bible Knowledge", "q": "How many apostles did Jesus appoint?", "options": ["7", "10", "12", "40"], "answer": 2, "explanation": "Jesus appointed twelve apostles.", "reference": "Mark 3:13–19", "level": 1}, {"topic": "Bible Knowledge", "q": "Which is the first Gospel in the New Testament?", "options": ["Mark", "Luke", "John", "Matthew"], "answer": 3, "explanation": "Matthew is the first Gospel in the New Testament.", "reference": "New Testament", "level": 1}, {"topic": "Bible Knowledge", "q": "Who was known for extraordinary strength?", "options": ["Samson", "Gideon", "Solomon", "Elisha"], "answer": 0, "explanation": "Samson's story is told in Judges 13–16.", "reference": "Judges 13–16", "level": 1}, {"topic": "Prayer", "q": "Which prayer did Jesus teach His disciples?", "options": ["Prayer of Jabez", "Lord's Prayer", "Solomon's Prayer", "Hannah's Prayer"], "answer": 1, "explanation": "Jesus taught His disciples a model for prayer beginning with 'Our Father in heaven.'", "reference": "Matthew 6:9–13", "level": 1}, {"topic": "Faith", "q": "According to Hebrews 11:1, faith is connected with what?", "options": ["Having every answer first", "Confidence in what is hoped for and assurance about what is unseen", "Being wealthy", "Never having problems"], "answer": 1, "explanation": "Hebrews 11:1 describes faith as confidence concerning what is hoped for and assurance concerning what is not seen.", "reference": "Hebrews 11:1", "level": 2}, {"topic": "Love", "q": "What did Jesus call the second greatest commandment?", "options": ["Love your neighbour as yourself", "Become famous", "Avoid disagreement", "Always win arguments"], "answer": 0, "explanation": "Jesus taught love of neighbour as the second great commandment after love for God.", "reference": "Matthew 22:37–40", "level": 2}, {"topic": "Prayer", "q": "What does Philippians 4:6 encourage believers to do when anxious?", "options": ["Hide every concern", "Bring concerns to God with prayer and thanksgiving", "Stop praying", "Take revenge"], "answer": 1, "explanation": "The passage encourages prayer, petition and thanksgiving rather than anxious living.", "reference": "Philippians 4:6–7", "level": 2}, {"topic": "Wisdom", "q": "According to Proverbs 3:5, what should we do?", "options": ["Trust in the LORD", "Trust only money", "Trust popularity", "Never decide"], "answer": 0, "explanation": "Proverbs teaches trust in God rather than making our own understanding the final authority.", "reference": "Proverbs 3:5–6", "level": 2}, {"topic": "Forgiveness", "q": "What does Jesus teach about forgiving others?", "options": ["Forgiveness is weakness", "Believers should be willing to forgive", "Only forgive first apologisers", "Never forgive"], "answer": 1, "explanation": "Jesus repeatedly teaches His followers to forgive rather than live by revenge and bitterness.", "reference": "Matthew 6:14–15; 18:21–35", "level": 2}, {"topic": "Christian Living", "q": "Which is part of the fruit of the Spirit?", "options": ["Pride", "Patience", "Jealousy", "Revenge"], "answer": 1, "explanation": "Patience is one of the qualities listed as fruit of the Spirit.", "reference": "Galatians 5:22–23", "level": 2}, {"topic": "Wisdom", "q": "According to James 1:5, what should someone do if they lack wisdom?", "options": ["Ask God", "Pretend to know", "Give up", "Never decide"], "answer": 0, "explanation": "James encourages people to ask God for wisdom, trusting His generosity.", "reference": "James 1:5", "level": 2}, {"topic": "Christian Living", "q": "According to Matthew 5:16, what should good works point people toward?", "options": ["Fame", "God", "Jealousy", "Personal superiority"], "answer": 1, "explanation": "Jesus teaches that good works should lead people to glorify God.", "reference": "Matthew 5:16", "level": 2}, {"topic": "Money & Stewardship", "q": "What does 1 Timothy 6:10 call a root of many kinds of evil?", "options": ["Hard work", "The love of money", "Education", "Saving"], "answer": 1, "explanation": "The passage warns about the love of money, not money itself.", "reference": "1 Timothy 6:10", "level": 2}, {"topic": "Christian Living", "q": "According to James 1:22, what should believers do with God's word?", "options": ["Only hear it", "Hear it and put it into practice", "Memorise only", "Ignore difficult parts"], "answer": 1, "explanation": "James warns against merely hearing the word and calls believers to act on it.", "reference": "James 1:22", "level": 2}, {"topic": "Gratitude", "q": "You receive an opportunity you prayed for. What is an appropriate response?", "options": ["Take all credit", "Thank God and remain humble", "Boast", "Say you deserve it"], "answer": 1, "explanation": "Scripture encourages gratitude and recognition of God's provision while remaining humble.", "reference": "1 Thessalonians 5:18; James 1:17", "level": 2}, {"topic": "Contentment", "q": "You compare your life with social media posts and feel inadequate. What helps?", "options": ["Compare more", "Practise gratitude and contentment", "Buy things to compete", "Become jealous"], "answer": 1, "explanation": "Scripture encourages contentment, gratitude and freedom from envy.", "reference": "Philippians 4:11–13; 1 Timothy 6:6–8", "level": 2}, {"topic": "Patience", "q": "Someone is learning slowly and you become frustrated. What response best reflects Christian character?", "options": ["Mock them", "Show patience and help", "Give up immediately", "Tell everyone"], "answer": 1, "explanation": "Patience is part of Christian character and the fruit of the Spirit.", "reference": "Galatians 5:22; Ephesians 4:2", "level": 3}, {"topic": "Generosity", "q": "You have enough food while another person has none. What principle should influence you?", "options": ["Ignore them", "Show practical compassion when reasonably possible", "Help only if photographed", "Make fun of them"], "answer": 1, "explanation": "Biblical love is practical and calls believers to care for people in genuine need.", "reference": "1 John 3:17–18; James 2:15–16", "level": 3}, {"topic": "Listening", "q": "Someone explains a problem. What is the wiser first response?", "options": ["Interrupt", "Listen carefully before answering", "Prepare a comeback", "Change subject"], "answer": 1, "explanation": "Scripture values listening before speaking and responding thoughtfully.", "reference": "James 1:19; Proverbs 18:13", "level": 3}, {"topic": "Prayer", "q": "You pray about a difficult person. What does Jesus teach?", "options": ["Never pray for them", "Pray for them and seek a heart of love", "Pray for downfall", "Tell everyone"], "answer": 1, "explanation": "Jesus connects prayer with loving enemies and those who persecute us.", "reference": "Matthew 5:44", "level": 3}, {"topic": "Integrity", "q": "You discover a mistake in a report that benefits you. What should you do?", "options": ["Hide it", "Correct or report it honestly", "Wait to be caught", "Blame someone"], "answer": 1, "explanation": "Integrity means choosing truth even when dishonesty would benefit us.", "reference": "Proverbs 10:9; Luke 16:10", "level": 4}, {"topic": "Discernment", "q": "You are unsure whether a decision is wise. What is a strong approach?", "options": ["Do what everyone does", "Seek God's wisdom and examine Scripture", "Choose whatever is popular", "Avoid all decisions"], "answer": 1, "explanation": "Biblical wisdom involves seeking God, examining choices and pursuing what is good.", "reference": "James 1:5; Romans 12:2", "level": 4}, {"topic": "Forgiveness", "q": "Someone repeatedly hurts you. What is the most balanced biblical response?", "options": ["Seek revenge", "Forgive while using wise boundaries and seeking help when necessary", "Pretend harm is acceptable", "Hurt them back"], "answer": 1, "explanation": "Biblical forgiveness rejects revenge but does not require pretending harmful behaviour is acceptable.", "reference": "Romans 12:17–21; Proverbs 22:3", "level": 4}, {"topic": "Service", "q": "You serve at church but become frustrated because nobody notices. What should guide you?", "options": ["Stop unless praised", "Serve faithfully for God rather than only recognition", "Make sure everyone knows", "Compare yourself"], "answer": 1, "explanation": "Jesus warns against doing good merely for human praise; service should ultimately be directed toward God.", "reference": "Matthew 6:1–4; Colossians 3:23", "level": 4}, {"topic": "Faith", "q": "What point does James 2 make about faith and works?", "options": ["Words are enough", "Genuine faith is demonstrated through action", "Works make faith unnecessary", "They are unrelated"], "answer": 1, "explanation": "James argues that a claim to faith without corresponding action is empty.", "reference": "James 2:14–26", "level": 4}, {"topic": "Christian Living", "q": "Romans 12:1 describes presenting our bodies to God as what?", "options": ["A living sacrifice", "A political statement", "A way to earn salvation", "A reason to judge"], "answer": 0, "explanation": "Paul calls believers to offer themselves to God as a living sacrifice and to live transformed lives.", "reference": "Romans 12:1–2", "level": 4}, {"topic": "Forgiveness", "q": "Which story illustrates Jesus' teaching about forgiveness in Matthew 18?", "options": ["Good Samaritan", "Unforgiving servant", "Prodigal son", "Lost sheep"], "answer": 1, "explanation": "The parable contrasts a servant who receives great forgiveness with his refusal to forgive another.", "reference": "Matthew 18:21–35", "level": 4}, {"topic": "Love", "q": "Which quality is strongly emphasized in 1 Corinthians 13?", "options": ["Self-promotion", "Patience and kindness", "Winning arguments", "Status"], "answer": 1, "explanation": "Paul describes love as patient and kind and contrasts it with envy and boasting.", "reference": "1 Corinthians 13:4–7", "level": 4}, {"topic": "Discipleship", "q": "What does taking up one's cross and following Jesus mean in Luke 9:23?", "options": ["Carry wood literally", "Self-denial and faithful discipleship", "Avoid responsibility", "Become famous"], "answer": 1, "explanation": "Jesus calls His followers to deny themselves, take up their cross daily and follow Him.", "reference": "Luke 9:23", "level": 4}, {"topic": "Judgment", "q": "What is Jesus warning against in Matthew 7:1–5?", "options": ["Never correct anyone", "Hypocritical judgment while ignoring your own faults", "Learning Scripture", "Helping others"], "answer": 1, "explanation": "Jesus teaches self-examination before correcting others.", "reference": "Matthew 7:1–5", "level": 4}, {"topic": "Prayer", "q": "What does Matthew 6 teach about praying to impress people?", "options": ["Prayer should impress people", "Prayer should not be performed merely for human praise", "Prayer is unnecessary", "Only public prayer counts"], "answer": 1, "explanation": "Jesus warns against practising righteousness merely to be seen by others.", "reference": "Matthew 6:5–6", "level": 4}, {"topic": "Bible Knowledge", "q": "Which book contains 'The LORD is my shepherd'?", "options": ["Psalm 23", "Proverbs 23", "Isaiah 23", "Job 23"], "answer": 0, "explanation": "Psalm 23 begins with the well-known shepherd image for God's care.", "reference": "Psalm 23:1", "level": 5}, {"topic": "Gospel", "q": "Which Gospel has a distinctive pattern of signs pointing to Jesus' identity?", "options": ["Matthew", "Mark", "Luke", "John"], "answer": 3, "explanation": "John's Gospel uses signs to reveal Jesus' identity and purpose.", "reference": "John 2–20", "level": 5}, {"topic": "Acts", "q": "Who is the first Christian martyr recorded in Acts?", "options": ["Stephen", "James", "Peter", "Barnabas"], "answer": 0, "explanation": "Stephen is presented as the first recorded Christian martyr in Acts.", "reference": "Acts 6–7", "level": 5}, {"topic": "Paul", "q": "What happened to Saul on the road to Damascus?", "options": ["He became king", "He encountered the risen Jesus", "He escaped Egypt", "He met Moses"], "answer": 1, "explanation": "Saul's encounter with Jesus became a decisive turning point in his life and ministry.", "reference": "Acts 9:1–19", "level": 5}, {"topic": "Old Testament", "q": "Who confronted David after David's sin involving Bathsheba and Uriah?", "options": ["Nathan", "Isaiah", "Jeremiah", "Amos"], "answer": 0, "explanation": "Nathan confronted David and exposed the seriousness of his actions.", "reference": "2 Samuel 12:1–13", "level": 5}, {"topic": "Old Testament", "q": "Which book tells of Esther becoming queen and helping protect her people?", "options": ["Ruth", "Esther", "Nehemiah", "Judges"], "answer": 1, "explanation": "The book of Esther tells how Esther's position became significant in protecting the Jewish people.", "reference": "Esther 1–10", "level": 5}, {"topic": "Mission", "q": "What is central to the Great Commission?", "options": ["Make disciples of all nations", "Build the biggest church", "Become politically powerful", "Avoid other nations"], "answer": 0, "explanation": "Jesus commands His followers to make disciples, baptise and teach them.", "reference": "Matthew 28:18–20", "level": 5}, {"topic": "Wisdom", "q": "According to Micah 6:8, what does the LORD require?", "options": ["Justice, mercy and humble walking with God", "Wealth and power", "Fame and strength", "Isolation"], "answer": 0, "explanation": "Micah 6:8 emphasizes justice, mercy and humble walking with God.", "reference": "Micah 6:8", "level": 5}, {"topic": "Christian Living", "q": "What is the main idea of the armour of God in Ephesians 6?", "options": ["Physical warfare", "Spiritual readiness and resistance to evil", "Military recruitment", "Political leadership"], "answer": 1, "explanation": "Paul uses armour imagery for spiritual strength, truth, righteousness, faith, salvation, God's word and prayer.", "reference": "Ephesians 6:10–18", "level": 5}, {"topic": "Discernment", "q": "Someone makes a confident spiritual claim. What is wise?", "options": ["Believe every claim", "Test teaching against Scripture", "Share immediately", "Reject everything spiritual"], "answer": 1, "explanation": "The New Testament encourages believers to test teachings rather than accepting every claim automatically.", "reference": "1 John 4:1; Acts 17:11", "level": 5}, {"topic": "Hope", "q": "What does Romans 8:28 teach about God and the lives of those who love Him?", "options": ["Everything is always easy", "God works in all things for good according to His purpose", "Believers never suffer", "Only wealthy people receive good"], "answer": 1, "explanation": "Romans 8:28 gives hope that God is at work for good even in difficult circumstances.", "reference": "Romans 8:28", "level": 5}, {"topic": "Humility", "q": "What attitude does Philippians 2:3 encourage?", "options": ["Selfish ambition", "Humility and valuing others", "Always seeking praise", "Winning every argument"], "answer": 1, "explanation": "Paul encourages believers to act without selfish ambition and to value others humbly.", "reference": "Philippians 2:3–4", "level": 5}, {"topic": "Prayer", "q": "What does 1 Thessalonians 5:17 encourage believers to do?", "options": ["Pray continually", "Pray only once", "Never pray publicly", "Pray only when afraid"], "answer": 0, "explanation": "The verse encourages a continuing posture of prayer and dependence on God.", "reference": "1 Thessalonians 5:17", "level": 4}];
 
-let level=1, minutes=60, quiz=[], current=0, score=0, answered=0, streak=0, bestStreak=0;
-let startTime=0, timerId=null, warned=false, answerLocked=false, timedOut=false;
+/* =========================================================
+   BIBLE MASTER
+   SIMPLE MOBILE-SAFE JAVASCRIPT
+   ========================================================= */
 
-const $=id=>document.getElementById(id);
 
-function show(id){
-  ["home","quiz","results","leaderboard","how"].forEach(x=>$(x).classList.add("hidden"));
-  $(id).classList.remove("hidden"); window.scrollTo(0,0);
-}
-function shuffle(a){
-  const x=a.slice();
-  for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}
-  return x;
-}
-function fmt(s){s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
-function left(){return minutes*60-(Date.now()-startTime)/1000;}
-function getStore(k,f){try{return localStorage.getItem(k) ?? f;}catch(e){return f;}}
-function setStore(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+/* -------------------------
+   QUESTION BANK
+   ------------------------- */
 
-function buildQuiz(){
-  let pool=QUESTIONS.filter(q=>q.level<=level);
-  if(level>=4) pool=QUESTIONS.filter(q=>q.level>=level).concat(pool);
-  pool=shuffle(pool); const seen=new Set(); quiz=[];
-  for(const q of pool){if(!seen.has(q.q)){seen.add(q.q);quiz.push(q);} if(quiz.length===50)break;}
+const QUESTIONS = [
+
+{
+question: "What is the first book of the Bible?",
+answers: [
+"Exodus",
+"Genesis",
+"Matthew",
+"Psalms"
+],
+correct: 1,
+explanation:
+"Genesis is the first book of the Bible. It begins with the creation of the heavens and the earth.",
+reference: "Genesis 1:1",
+level: 1,
+category: "Bible Knowledge"
+},
+
+{
+question: "Who built the ark?",
+answers: [
+"Abraham",
+"Moses",
+"Noah",
+"David"
+],
+correct: 2,
+explanation:
+"God instructed Noah to build an ark because a great flood was coming.",
+reference: "Genesis 6–9",
+level: 1,
+category: "Bible Knowledge"
+},
+
+{
+question: "Where was Jesus born?",
+answers: [
+"Nazareth",
+"Jerusalem",
+"Bethlehem",
+"Bethany"
+],
+correct: 2,
+explanation:
+"Jesus was born in Bethlehem in Judea.",
+reference: "Matthew 2:1",
+level: 1,
+category: "Jesus"
+},
+
+{
+question: "Who led Israel out of Egypt?",
+answers: [
+"Joshua",
+"Moses",
+"Samuel",
+"Elijah"
+],
+correct: 1,
+explanation:
+"God called Moses to lead the Israelites out of slavery in Egypt.",
+reference: "Exodus 3–14",
+level: 1,
+category: "Old Testament"
+},
+
+{
+question: "Who defeated Goliath?",
+answers: [
+"David",
+"Saul",
+"Jonathan",
+"Samson"
+],
+correct: 0,
+explanation:
+"David trusted God and defeated Goliath with a sling and a stone.",
+reference: "1 Samuel 17",
+level: 1,
+category: "Old Testament"
+},
+
+{
+question: "Who baptized Jesus?",
+answers: [
+"Peter",
+"John the Baptist",
+"James",
+"Andrew"
+],
+correct: 1,
+explanation:
+"John the Baptist baptized Jesus in the Jordan River.",
+reference: "Matthew 3:13–17",
+level: 1,
+category: "Jesus"
+},
+
+{
+question: "How many apostles did Jesus appoint?",
+answers: [
+"7",
+"10",
+"12",
+"40"
+],
+correct: 2,
+explanation:
+"Jesus appointed twelve apostles.",
+reference: "Mark 3:13–19",
+level: 1,
+category: "Jesus"
+},
+
+{
+question: "Which Gospel comes first in the New Testament?",
+answers: [
+"Mark",
+"Luke",
+"John",
+"Matthew"
+],
+correct: 3,
+explanation:
+"Matthew is the first Gospel in the New Testament.",
+reference: "New Testament",
+level: 1,
+category: "Bible Knowledge"
+},
+
+{
+question: "Who was known for extraordinary strength?",
+answers: [
+"Samson",
+"Gideon",
+"Solomon",
+"Elisha"
+],
+correct: 0,
+explanation:
+"Samson was famous for the extraordinary strength God gave him.",
+reference: "Judges 13–16",
+level: 1,
+category: "Old Testament"
+},
+
+{
+question: "What prayer did Jesus teach His disciples?",
+answers: [
+"Prayer of Jabez",
+"The Lord's Prayer",
+"Solomon's Prayer",
+"Hannah's Prayer"
+],
+correct: 1,
+explanation:
+"Jesus taught His disciples a model prayer beginning with 'Our Father in heaven.'",
+reference: "Matthew 6:9–13",
+level: 1,
+category: "Prayer"
+},
+
+{
+question: "According to Hebrews 11:1, faith concerns what is hoped for and what?",
+answers: [
+"What is popular",
+"What is unseen",
+"What is expensive",
+"What is easy"
+],
+correct: 1,
+explanation:
+"Hebrews describes faith as confidence concerning what is hoped for and assurance about what is not seen.",
+reference: "Hebrews 11:1",
+level: 2,
+category: "Faith"
+},
+
+{
+question: "What did Jesus call the second greatest commandment?",
+answers: [
+"Love your neighbour as yourself",
+"Become famous",
+"Avoid everyone",
+"Always win"
+],
+correct: 0,
+explanation:
+"Jesus taught that loving your neighbour is the second great commandment.",
+reference: "Matthew 22:37–40",
+level: 2,
+category: "Love"
+},
+
+{
+question: "What should we do when we lack wisdom?",
+answers: [
+"Ask God",
+"Pretend to know",
+"Give up",
+"Ignore the problem"
+],
+correct: 0,
+explanation:
+"James teaches that anyone who lacks wisdom should ask God.",
+reference: "James 1:5",
+level: 2,
+category: "Wisdom"
+},
+
+{
+question: "What is one fruit of the Spirit?",
+answers: [
+"Pride",
+"Patience",
+"Revenge",
+"Jealousy"
+],
+correct: 1,
+explanation:
+"Patience is listed among the fruit of the Spirit.",
+reference: "Galatians 5:22–23",
+level: 2,
+category: "Christian Living"
+},
+
+{
+question: "According to Proverbs 3:5, what should we do?",
+answers: [
+"Trust in the LORD",
+"Trust only ourselves",
+"Trust money",
+"Trust popularity"
+],
+correct: 0,
+explanation:
+"Proverbs teaches us to trust the LORD rather than depending entirely on our own understanding.",
+reference: "Proverbs 3:5–6",
+level: 2,
+category: "Wisdom"
+},
+
+{
+question: "What does Philippians 4:6 encourage us to do when anxious?",
+answers: [
+"Hide our problems",
+"Pray with thanksgiving",
+"Take revenge",
+"Stop thinking"
+],
+correct: 1,
+explanation:
+"Paul encourages believers to bring their concerns to God through prayer, petition and thanksgiving.",
+reference: "Philippians 4:6–7",
+level: 2,
+category: "Prayer"
+},
+
+{
+question: "According to James 1:22, what should believers do with God's word?",
+answers: [
+"Only hear it",
+"Put it into practice",
+"Ignore difficult parts",
+"Use it to impress people"
+],
+correct: 1,
+explanation:
+"James teaches that believers should be doers of the word, not hearers only.",
+reference: "James 1:22",
+level: 2,
+category: "Christian Living"
+},
+
+{
+question: "According to Matthew 5:16, what should good works lead people to do?",
+answers: [
+"Praise us",
+"Glorify God",
+"Become jealous",
+"Become famous"
+],
+correct: 1,
+explanation:
+"Jesus teaches that our good works should point people toward God.",
+reference: "Matthew 5:16",
+level: 2,
+category: "Christian Living"
+},
+
+{
+question: "What is described as a root of many kinds of evil?",
+answers: [
+"Hard work",
+"The love of money",
+"Education",
+"Saving"
+],
+correct: 1,
+explanation:
+"Paul warns about the love of money, not money itself.",
+reference: "1 Timothy 6:10",
+level: 2,
+category: "Stewardship"
+},
+
+{
+question: "What does Jesus teach about forgiving others?",
+answers: [
+"Never forgive",
+"Be willing to forgive",
+"Always seek revenge",
+"Forgive only famous people"
+],
+correct: 1,
+explanation:
+"Jesus repeatedly teaches His followers to forgive rather than live by revenge.",
+reference: "Matthew 6:14–15",
+level: 2,
+category: "Forgiveness"
+},
+
+{
+question: "Someone is learning slowly and you become frustrated. What is the better Christian response?",
+answers: [
+"Mock them",
+"Show patience and help",
+"Give up on them",
+"Tell everyone"
+],
+correct: 1,
+explanation:
+"Patience and kindness are important parts of Christian character.",
+reference: "Galatians 5:22–23",
+level: 3,
+category: "Practical Faith"
+},
+
+{
+question: "Someone has a problem and wants to talk. What is the wiser first response?",
+answers: [
+"Interrupt",
+"Listen carefully",
+"Prepare an argument",
+"Change the subject"
+],
+correct: 1,
+explanation:
+"Scripture encourages believers to be quick to listen and slow to speak.",
+reference: "James 1:19",
+level: 3,
+category: "Practical Faith"
+},
+
+{
+question: "What should a Christian do for someone who is difficult to love?",
+answers: [
+"Seek revenge",
+"Pray for them",
+"Spread rumours",
+"Ignore every situation"
+],
+correct: 1,
+explanation:
+"Jesus teaches His followers to love and pray for their enemies.",
+reference: "Matthew 5:44",
+level: 3,
+category: "Love"
+},
+
+{
+question: "You receive an opportunity you prayed for. What is a wise response?",
+answers: [
+"Take all the credit",
+"Thank God and remain humble",
+"Boast",
+"Become proud"
+],
+correct: 1,
+explanation:
+"Gratitude and humility help us remember that every good gift ultimately comes from God.",
+reference: "James 1:17",
+level: 3,
+category: "Gratitude"
+},
+
+{
+question: "You compare your life with people on social media. What is a healthier biblical response?",
+answers: [
+"Compare yourself more",
+"Practise gratitude and contentment",
+"Become jealous",
+"Buy things to compete"
+],
+correct: 1,
+explanation:
+"Scripture encourages contentment instead of living through comparison and envy.",
+reference: "Philippians 4:11–13",
+level: 3,
+category: "Contentment"
+},
+
+{
+question: "You discover a mistake in a report that benefits you. What should you do?",
+answers: [
+"Hide it",
+"Correct it honestly",
+"Blame someone",
+"Wait to be caught"
+],
+correct: 1,
+explanation:
+"Integrity means choosing truth even when dishonesty could benefit us.",
+reference: "Proverbs 10:9",
+level: 4,
+category: "Integrity"
+},
+
+{
+question: "You are unsure whether a decision is wise. What should you do?",
+answers: [
+"Do whatever is popular",
+"Seek God's wisdom",
+"Copy everyone",
+"Avoid thinking"
+],
+correct: 1,
+explanation:
+"Biblical wisdom involves seeking God and carefully examining our decisions.",
+reference: "James 1:5; Romans 12:2",
+level: 4,
+category: "Discernment"
+},
+
+{
+question: "Someone repeatedly hurts you. What is a balanced biblical response?",
+answers: [
+"Get revenge",
+"Forgive while using wise boundaries",
+"Hurt them back",
+"Pretend nothing happened"
+],
+correct: 1,
+explanation:
+"Forgiveness rejects revenge, while wisdom allows appropriate boundaries and help.",
+reference: "Romans 12:17–21",
+level: 4,
+category: "Forgiveness"
+},
+
+{
+question: "You serve at church but nobody notices. What should motivate you?",
+answers: [
+"Human praise",
+"Serving God faithfully",
+"Popularity",
+"Competition"
+],
+correct: 1,
+explanation:
+"Christian service should ultimately be directed toward God rather than human recognition.",
+reference: "Colossians 3:23",
+level: 4,
+category: "Service"
+},
+
+{
+question: "What does James teach about faith and works?",
+answers: [
+"They are unrelated",
+"Genuine faith is demonstrated through action",
+"Works make God unnecessary",
+"Words are always enough"
+],
+correct: 1,
+explanation:
+"James teaches that genuine faith produces action.",
+reference: "James 2:14–26",
+level: 4,
+category: "Faith"
+},
+
+{
+question: "What does Romans 12:1 call believers to present to God?",
+answers: [
+"A living sacrifice",
+"A trophy",
+"A political statement",
+"A business"
+],
+correct: 0,
+explanation:
+"Paul calls believers to present their bodies as a living sacrifice to God.",
+reference: "Romans 12:1",
+level: 4,
+category: "Discipleship"
+},
+
+{
+question: "Which parable teaches a major lesson about forgiving others?",
+answers: [
+"The Good Samaritan",
+"The Unforgiving Servant",
+"The Sower",
+"The Talents"
+],
+correct: 1,
+explanation:
+"The parable of the unforgiving servant shows the importance of extending forgiveness.",
+reference: "Matthew 18:21–35",
+level: 4,
+category: "Forgiveness"
+},
+
+{
+question: "Which quality is emphasized in 1 Corinthians 13?",
+answers: [
+"Boasting",
+"Patience and kindness",
+"Competition",
+"Self-promotion"
+],
+correct: 1,
+explanation:
+"Paul describes love as patient and kind and warns against envy and boasting.",
+reference: "1 Corinthians 13:4–7",
+level: 4,
+category: "Love"
+},
+
+{
+question: "What does taking up your cross and following Jesus involve?",
+answers: [
+"Self-denial and discipleship",
+"Becoming famous",
+"Avoiding responsibility",
+"Carrying wood everywhere"
+],
+correct: 0,
+explanation:
+"Jesus calls His followers to deny themselves, take up their cross and follow Him.",
+reference: "Luke 9:23",
+level: 4,
+category: "Discipleship"
+},
+
+{
+question: "What is Jesus warning against in Matthew 7:1–5?",
+answers: [
+"Learning Scripture",
+"Hypocritical judgment",
+"Helping people",
+"Prayer"
+],
+correct: 1,
+explanation:
+"Jesus teaches us to examine our own faults before trying to correct others.",
+reference: "Matthew 7:1–5",
+level: 4,
+category: "Wisdom"
+},
+
+{
+question: "Which book contains 'The LORD is my shepherd'?",
+answers: [
+"Psalm 23",
+"Proverbs 23",
+"Isaiah 23",
+"Job 23"
+],
+correct: 0,
+explanation:
+"Psalm 23 begins with the famous description of the LORD as shepherd.",
+reference: "Psalm 23:1",
+level: 5,
+category: "Bible Scholar"
+},
+
+{
+question: "Which Gospel is especially known for presenting signs pointing to Jesus' identity?",
+answers: [
+"Matthew",
+"Mark",
+"Luke",
+"John"
+],
+correct: 3,
+explanation:
+"John's Gospel uses signs to reveal Jesus' identity and mission.",
+reference: "John 2–20",
+level: 5,
+category: "Bible Scholar"
+},
+
+{
+question: "Who is the first Christian martyr recorded in Acts?",
+answers: [
+"Stephen",
+"Peter",
+"Paul",
+"Barnabas"
+],
+correct: 0,
+explanation:
+"Stephen is the first Christian martyr recorded in Acts.",
+reference: "Acts 6–7",
+level: 5,
+category: "Acts"
+},
+
+{
+question: "What happened to Saul on the road to Damascus?",
+answers: [
+"He became king",
+"He encountered Jesus",
+"He met Moses",
+"He returned to Egypt"
+],
+correct: 1,
+explanation:
+"Saul encountered the risen Jesus, an event that transformed his life and ministry.",
+reference: "Acts 9:1–19",
+level: 5,
+category: "Acts"
+},
+
+{
+question: "Who confronted David after his sin involving Bathsheba and Uriah?",
+answers: [
+"Nathan",
+"Isaiah",
+"Jeremiah",
+"Amos"
+],
+correct: 0,
+explanation:
+"Nathan confronted David and exposed the seriousness of his actions.",
+reference: "2 Samuel 12:1–13",
+level: 5,
+category: "Old Testament"
+},
+
+{
+question: "Which book tells the story of Esther?",
+answers: [
+"Ruth",
+"Esther",
+"Judges",
+"Nehemiah"
+],
+correct: 1,
+explanation:
+"The book of Esther tells how Esther's position became important in protecting her people.",
+reference: "Esther 1–10",
+level: 5,
+category: "Old Testament"
+},
+
+{
+question: "What is central to the Great Commission?",
+answers: [
+"Make disciples of all nations",
+"Become famous",
+"Build political power",
+"Avoid other nations"
+],
+correct: 0,
+explanation:
+"Jesus commands His followers to make disciples, baptize them and teach them.",
+reference: "Matthew 28:18–20",
+level: 5,
+category: "Mission"
+},
+
+{
+question: "According to Micah 6:8, what does God require?",
+answers: [
+"Justice, mercy and humble walking with God",
+"Wealth and power",
+"Fame and strength",
+"Isolation"
+],
+correct: 0,
+explanation:
+"Micah emphasizes justice, mercy and humble walking with God.",
+reference: "Micah 6:8",
+level: 5,
+category: "Christian Living"
+},
+
+{
+question: "What is the armour of God mainly about in Ephesians 6?",
+answers: [
+"Physical warfare",
+"Spiritual readiness",
+"Military recruitment",
+"Political leadership"
+],
+correct: 1,
+explanation:
+"Paul uses armour as an illustration of spiritual strength and readiness.",
+reference: "Ephesians 6:10–18",
+level: 5,
+category: "Spiritual Growth"
+},
+
+{
+question: "What should believers do with teachings they hear?",
+answers: [
+"Believe everything immediately",
+"Test them against Scripture",
+"Share everything online",
+"Reject all teaching"
+],
+correct: 1,
+explanation:
+"Scripture encourages believers to test teachings rather than accepting every claim automatically.",
+reference: "1 John 4:1; Acts 17:11",
+level: 5,
+category: "Discernment"
+},
+
+{
+question: "What does Romans 8:28 teach about God?",
+answers: [
+"Life is always easy",
+"God works in all things for good according to His purpose",
+"Believers never suffer",
+"Only wealthy people receive good"
+],
+correct: 1,
+explanation:
+"Romans 8:28 gives believers hope that God is at work even in difficult circumstances.",
+reference: "Romans 8:28",
+level: 5,
+category: "Hope"
+},
+
+{
+question: "What attitude does Philippians 2:3 encourage?",
+answers: [
+"Selfish ambition",
+"Humility and valuing others",
+"Always seeking praise",
+"Winning every argument"
+],
+correct: 1,
+explanation:
+"Paul encourages believers to act with humility and value others.",
+reference: "Philippians 2:3–4",
+level: 5,
+category: "Humility"
+},
+
+{
+question: "What does 1 Thessalonians 5:17 encourage?",
+answers: [
+"Pray continually",
+"Pray once",
+"Never pray",
+"Pray only when afraid"
+],
+correct: 0,
+explanation:
+"The verse encourages believers to maintain a continual posture of prayer.",
+reference: "1 Thessalonians 5:17",
+level: 4,
+category: "Prayer"
+},
+
+{
+question: "How will people recognize Jesus' disciples according to John 13:35?",
+answers: [
+"By their wealth",
+"By their love",
+"By their clothing",
+"By their popularity"
+],
+correct: 1,
+explanation:
+"Jesus said His disciples would be known by their love for one another.",
+reference: "John 13:34–35",
+level: 3,
+category: "Love"
 }
-function tick(){
-  const t=left(); $("timer").textContent=fmt(t);
-  $("timer").classList.toggle("warn",t<=minutes*60*.25);
-  if(!warned&&t<=minutes*60*.25&&t>0){warned=true;alert("TIME WARNING!\nYou are in the final quarter of your original time. Stay focused and keep going!");}
-  if(t<=0&&!timedOut){timedOut=true;clearInterval(timerId);finish();}
+
+];
+
+
+/* -------------------------
+   GAME VARIABLES
+   ------------------------- */
+
+let selectedLevel = 1;
+
+let questions = [];
+
+let currentQuestion = 0;
+
+let correctAnswers = 0;
+
+let totalAnswered = 0;
+
+let streak = 0;
+
+let bestStreak = 0;
+
+let timeLimit = 60 * 60;
+
+let startTime = 0;
+
+let timerInterval = null;
+
+let warningShown = false;
+
+
+/* -------------------------
+   GET ELEMENTS
+   ------------------------- */
+
+const homeScreen =
+    document.getElementById("homeScreen");
+
+const howScreen =
+    document.getElementById("howScreen");
+
+const gameScreen =
+    document.getElementById("gameScreen");
+
+const resultScreen =
+    document.getElementById("resultScreen");
+
+const startButton =
+    document.getElementById("startButton");
+
+const howButton =
+    document.getElementById("howButton");
+
+const backButton =
+    document.getElementById("backButton");
+
+const playerName =
+    document.getElementById("playerName");
+
+const gameTime =
+    document.getElementById("gameTime");
+
+const timer =
+    document.getElementById("timer");
+
+const category =
+    document.getElementById("category");
+
+const questionNumber =
+    document.getElementById("questionNumber");
+
+const questionText =
+    document.getElementById("questionText");
+
+const answers =
+    document.getElementById("answers");
+
+const feedback =
+    document.getElementById("feedback");
+
+const nextButton =
+    document.getElementById("nextButton");
+
+const progressBar =
+    document.getElementById("progressBar");
+
+const score =
+    document.getElementById("score");
+
+const percentage =
+    document.getElementById("percentage");
+
+const resultMessage =
+    document.getElementById("resultMessage");
+
+const celebration =
+    document.getElementById("celebration");
+
+const playAgain =
+    document.getElementById("playAgain");
+
+const homeButton =
+    document.getElementById("homeButton");
+
+
+/* -------------------------
+   LEVEL BUTTONS
+   ------------------------- */
+
+const levelButtons =
+    document.querySelectorAll(".level");
+
+levelButtons.forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        levelButtons.forEach(function(btn) {
+            btn.classList.remove("selected");
+        });
+
+        button.classList.add("selected");
+
+        selectedLevel =
+            Number(button.dataset.level);
+
+    });
+
+});
+
+
+/* -------------------------
+   START GAME
+   ------------------------- */
+
+startButton.addEventListener("click", function() {
+
+    startGame();
+
+});
+
+
+function startGame() {
+
+    console.log("Bible Master started.");
+
+    const name =
+        playerName.value.trim();
+
+    if (name === "") {
+
+        playerName.focus();
+
+        playerName.style.borderColor = "#dc2626";
+
+        alert("Please enter your name first.");
+
+        return;
+
+    }
+
+    playerName.style.borderColor = "#d1d5db";
+
+
+    timeLimit =
+        Number(gameTime.value) * 60;
+
+
+    /*
+       Select questions suitable
+       for the chosen level.
+    */
+
+    let available =
+        QUESTIONS.filter(function(q) {
+
+            return q.level <= selectedLevel;
+
+        });
+
+
+    /*
+       If the selected level is high,
+       include harder questions too.
+    */
+
+    if (available.length < 10) {
+
+        available = QUESTIONS.slice();
+
+    }
+
+
+    questions =
+        shuffle(available).slice(0, 50);
+
+
+    currentQuestion = 0;
+
+    correctAnswers = 0;
+
+    totalAnswered = 0;
+
+    streak = 0;
+
+    bestStreak = 0;
+
+    warningShown = false;
+
+
+    startTime =
+        Date.now();
+
+
+    homeScreen.classList.add("hidden");
+
+    howScreen.classList.add("hidden");
+
+    resultScreen.classList.add("hidden");
+
+    gameScreen.classList.remove("hidden");
+
+
+    showQuestion();
+
+
+    clearInterval(timerInterval);
+
+    timerInterval =
+        setInterval(updateTimer, 250);
+
 }
-function start(){
-  setStore("bmName",$("playerName").value.trim()||"Friend");
-  minutes=Number($("minutes").value)||60; buildQuiz();
-  current=score=answered=streak=bestStreak=0; warned=answerLocked=timedOut=false;
-  startTime=Date.now(); show("quiz"); render();
-  clearInterval(timerId); timerId=setInterval(tick,250);
+
+
+/* -------------------------
+   SHUFFLE
+   ------------------------- */
+
+function shuffle(array) {
+
+    const copy =
+        array.slice();
+
+    for (
+        let i = copy.length - 1;
+        i > 0;
+        i--
+    ) {
+
+        const j =
+            Math.floor(Math.random() * (i + 1));
+
+        [
+            copy[i],
+            copy[j]
+        ] =
+        [
+            copy[j],
+            copy[i]
+        ];
+
+    }
+
+    return copy;
+
 }
-function render(){
-  if(current>=quiz.length){finish();return;}
-  const q=quiz[current];
-  $("topic").textContent=q.topic+" • Level "+q.level;
-  $("count").textContent="Question "+(current+1)+"/50 • Score "+score+" • Streak "+streak;
-  $("progress").style.width=(current/50*100)+"%"; $("question").textContent=q.q;
-  $("options").innerHTML=""; $("feedback").classList.add("hidden"); $("nextQuestion").classList.add("hidden");
-  answerLocked=false;
-  q.options.forEach((o,n)=>{
-    const b=document.createElement("button"); b.type="button"; b.className="option";
-    b.textContent=String.fromCharCode(65+n)+") "+o;
-    b.addEventListener("click",()=>answer(n)); $("options").appendChild(b);
-  });
-  tick();
+
+
+/* -------------------------
+   SHOW QUESTION
+   ------------------------- */
+
+function showQuestion() {
+
+    if (currentQuestion >= questions.length) {
+
+        finishGame();
+
+        return;
+
+    }
+
+
+    const q =
+        questions[currentQuestion];
+
+
+    category.textContent =
+        q.category +
+        " • Level " +
+        q.level;
+
+
+    questionNumber.textContent =
+        "Question " +
+        (currentQuestion + 1) +
+        "/50";
+
+
+    questionText.textContent =
+        q.question;
+
+
+    progressBar.style.width =
+        ((currentQuestion / 50) * 100) +
+        "%";
+
+
+    answers.innerHTML = "";
+
+    feedback.classList.add("hidden");
+
+    nextButton.classList.add("hidden");
+
+
+    q.answers.forEach(function(answer, index) {
+
+        const button =
+            document.createElement("button");
+
+
+        button.type = "button";
+
+        button.className = "answer";
+
+
+        button.textContent =
+            String.fromCharCode(65 + index) +
+            ") " +
+            answer;
+
+
+        button.addEventListener(
+            "click",
+            function() {
+
+                selectAnswer(
+                    index,
+                    button
+                );
+
+            }
+        );
+
+
+        answers.appendChild(button);
+
+    });
+
+
+    updateTimer();
+
 }
-function answer(n){
-  if(answerLocked)return; answerLocked=true;
-  const q=quiz[current],ok=n===q.answer; answered++;
-  document.querySelectorAll(".option").forEach(b=>b.disabled=true);
-  if(ok){score++;streak++;bestStreak=Math.max(bestStreak,streak);}else streak=0;
-  $("feedback").classList.remove("hidden");
-  $("feedback").innerHTML="<b>"+(ok?"CORRECT!":"NOT QUITE.")+"</b><br><br>"+
-    "<b>Correct answer:</b> "+String.fromCharCode(65+q.answer)+") "+q.options[q.answer]+
-    "<br><br><b>WHY?</b><br>"+q.explanation+
-    "<br><br><b>SCRIPTURE:</b> "+q.reference+
-    "<div class='practice'><b>PUT IT INTO PRACTICE</b><br>Ask God to help you live this truth, not only remember it.</div>";
-  $("nextQuestion").classList.remove("hidden");
+
+
+/* -------------------------
+   ANSWER
+   ------------------------- */
+
+function selectAnswer(
+    selected,
+    clickedButton
+) {
+
+    const q =
+        questions[currentQuestion];
+
+
+    const allButtons =
+        answers.querySelectorAll("button");
+
+
+    allButtons.forEach(function(button) {
+
+        button.disabled = true;
+
+    });
+
+
+    totalAnswered++;
+
+
+    const correct =
+        selected === q.correct;
+
+
+    if (correct) {
+
+        correctAnswers++;
+
+        streak++;
+
+        if (streak > bestStreak) {
+
+            bestStreak =
+                streak;
+
+        }
+
+        clickedButton.classList.add("correct");
+
+    } else {
+
+        streak = 0;
+
+        clickedButton.classList.add("wrong");
+
+        allButtons[
+            q.correct
+        ].classList.add("correct");
+
+    }
+
+
+    feedback.innerHTML =
+
+        "<strong>" +
+        (
+            correct
+            ? "CORRECT!"
+            : "NOT QUITE."
+        ) +
+        "</strong>" +
+
+        "<br><br>" +
+
+        "<strong>Correct answer:</strong> " +
+
+        String.fromCharCode(
+            65 + q.correct
+        ) +
+
+        ") " +
+
+        q.answers[q.correct] +
+
+        "<br><br>" +
+
+        "<strong>WHY?</strong><br>" +
+
+        q.explanation +
+
+        "<br><br>" +
+
+        "<strong>SCRIPTURE:</strong> " +
+
+        q.reference +
+
+        "<div class='practice'>" +
+
+        "<strong>PUT IT INTO PRACTICE</strong>" +
+
+        "<br>" +
+
+        "Ask God to help you live this truth, " +
+
+        "not only remember it." +
+
+        "</div>";
+
+
+    feedback.classList.remove("hidden");
+
+    nextButton.classList.remove("hidden");
+
 }
-function finish(){
-  clearInterval(timerId); const t=Math.max(0,left()),pct=answered?score/answered*100:0;
-  const g=pct>=90?"A+ — EXCEPTIONAL":pct>=80?"A — EXCELLENT":pct>=70?"B — VERY GOOD":pct>=60?"C — GOOD":pct>=50?"D — KEEP GROWING":"KEEP STUDYING";
-  $("score").textContent=score+"/"+answered; $("grade").innerHTML="<b>"+pct.toFixed(2)+"%</b> • "+g;
-  $("stats").innerHTML="Questions answered: <b>"+answered+"/50</b><br>Correct: <b>"+score+"</b><br>Incorrect: <b>"+(answered-score)+"</b><br>Best streak: <b>"+bestStreak+"</b><br>TIME LEFT: <b>"+fmt(t)+"</b>"+(timedOut?"<br><b>TIME OUT!</b>":"");
-  $("celebration").innerHTML=(answered===50&&pct>=80)?"<div style='text-align:center;font-size:2rem'>🎉 ✨ 🎆<br><b>AMAZING! • INGQWELE!</b><br>🎆 ✨ 🎉</div>":"";
-  let b=[];try{b=JSON.parse(getStore("bmBoard","[]"));}catch(e){b=[];}
-  b.push({name:getStore("bmName","Friend"),score,answered,pct:+pct.toFixed(2),level,time:Math.floor(t)});
-  b.sort((a,b)=>b.pct-a.pct||b.score-a.score||b.time-a.time); setStore("bmBoard",JSON.stringify(b.slice(0,20)));
-  show("results");
+
+
+/* -------------------------
+   NEXT QUESTION
+   ------------------------- */
+
+nextButton.addEventListener(
+    "click",
+    function() {
+
+        currentQuestion++;
+
+        showQuestion();
+
+    }
+);
+
+
+/* -------------------------
+   TIMER
+   ------------------------- */
+
+function updateTimer() {
+
+    const elapsed =
+        (Date.now() - startTime) / 1000;
+
+
+    const remaining =
+        Math.max(
+            0,
+            timeLimit - elapsed
+        );
+
+
+    const minutes =
+        Math.floor(
+            remaining / 60
+        );
+
+
+    const seconds =
+        Math.floor(
+            remaining % 60
+        );
+
+
+    timer.textContent =
+        String(minutes).padStart(2, "0") +
+        ":" +
+        String(seconds).padStart(2, "0");
+
+
+    /*
+       Quarter-time warning.
+    */
+
+    if (
+        !warningShown &&
+        remaining <= timeLimit * 0.25 &&
+        remaining > 0
+    ) {
+
+        warningShown = true;
+
+        timer.classList.add("warning");
+
+        alert(
+            "TIME WARNING!\n\n" +
+            "You have reached the final quarter " +
+            "of your original time.\n\n" +
+            "Stay focused and keep going!"
+        );
+
+    }
+
+
+    /*
+       Time finished.
+    */
+
+    if (remaining <= 0) {
+
+        clearInterval(timerInterval);
+
+        alert(
+            "TIME OUT!\n\n" +
+            "Your quiz has ended."
+        );
+
+        finishGame();
+
+    }
+
 }
-function board(){
-  let b=[];try{b=JSON.parse(getStore("bmBoard","[]"));}catch(e){b=[];}
-  $("board").innerHTML=b.length?b.slice(0,10).map((x,n)=>"<div class='review'><b>#"+(n+1)+" "+x.name+"</b><br>"+x.score+"/"+x.answered+" • "+x.pct.toFixed(2)+"% • Level "+x.level+" • "+fmt(x.time)+" left</div>").join(""):"No scores yet. Be the first Bible Master!";
-  show("leaderboard");
+
+
+/* -------------------------
+   FINISH
+   ------------------------- */
+
+function finishGame() {
+
+    clearInterval(timerInterval);
+
+
+    const elapsed =
+        (Date.now() - startTime) / 1000;
+
+
+    const timeLeft =
+        Math.max(
+            0,
+            timeLimit - elapsed
+        );
+
+
+    let percent = 0;
+
+
+    if (totalAnswered > 0) {
+
+        percent =
+            (correctAnswers /
+            totalAnswered) *
+            100;
+
+    }
+
+
+    score.textContent =
+        correctAnswers +
+        "/" +
+        totalAnswered;
+
+
+    percentage.textContent =
+        percent.toFixed(2) +
+        "%";
+
+
+    let message;
+
+
+    if (percent >= 90) {
+
+        message =
+            "Outstanding! You really know your Bible.";
+
+    }
+    else if (percent >= 80) {
+
+        message =
+            "Excellent work! Keep growing in God's Word.";
+
+    }
+    else if (percent >= 70) {
+
+        message =
+            "Very good! Keep studying and practising.";
+
+    }
+    else if (percent >= 50) {
+
+        message =
+            "Good effort. Keep learning and growing.";
+
+    }
+    else {
+
+        message =
+            "Keep going. Every question is an opportunity to learn.";
+
+    }
+
+
+    resultMessage.innerHTML =
+
+        "<strong>" +
+        message +
+        "</strong>" +
+
+        "<br><br>" +
+
+        "Questions answered: " +
+        totalAnswered +
+        "/50" +
+
+        "<br>" +
+
+        "Correct answers: " +
+        correctAnswers +
+
+        "<br>" +
+
+        "Best streak: " +
+        bestStreak +
+
+        "<br><br>" +
+
+        "<strong>TIME LEFT:</strong> " +
+
+        formatTime(timeLeft);
+
+
+    /*
+       Celebration.
+    */
+
+    if (
+        totalAnswered === 50 &&
+        percent >= 80
+    ) {
+
+        celebration.innerHTML =
+
+            "🎉 ✨ 🎆<br>" +
+
+            "<strong>AMAZING! • INGQWELE!</strong>" +
+
+            "<br>🎆 ✨ 🎉";
+
+    } else {
+
+        celebration.innerHTML = "";
+
+    }
+
+
+    gameScreen.classList.add("hidden");
+
+    resultScreen.classList.remove("hidden");
+
 }
-function init(){
-  for(let m=40;m<=90;m++)$("minutes").insertAdjacentHTML("beforeend","<option value='"+m+"'>"+m+" minutes</option>");
-  $("minutes").value="60"; $("playerName").value=getStore("bmName","");
-  document.querySelectorAll("#levels button").forEach(btn=>btn.addEventListener("click",()=>{
-    document.querySelectorAll("#levels button").forEach(x=>x.classList.remove("sel"));
-    btn.classList.add("sel"); level=Number(btn.dataset.level);
-  }));
-  $("levels button").classList.add("sel");
-  $("startGame").addEventListener("click",start);
-  $("nextQuestion").addEventListener("click",()=>{current++;render();});
-  $("leaderboardButton").addEventListener("click",board);
-  $("howButton").addEventListener("click",()=>show("how"));
-  $("backFromBoard").addEventListener("click",()=>show("home"));
-  $("backFromHow").addEventListener("click",()=>show("home"));
-  $("again").addEventListener("click",start); $("mainMenu").addEventListener("click",()=>show("home"));
+
+
+/* -------------------------
+   FORMAT TIME
+   ------------------------- */
+
+function formatTime(seconds) {
+
+    const mins =
+        Math.floor(seconds / 60);
+
+    const secs =
+        Math.floor(seconds % 60);
+
+
+    return (
+        String(mins).padStart(2, "0") +
+        ":" +
+        String(secs).padStart(2, "0")
+    );
+
 }
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+
+
+/* -------------------------
+   HOW TO PLAY
+   ------------------------- */
+
+howButton.addEventListener(
+    "click",
+    function() {
+
+        homeScreen.classList.add("hidden");
+
+        howScreen.classList.remove("hidden");
+
+    }
+);
+
+
+/* -------------------------
+   BACK
+   ------------------------- */
+
+backButton.addEventListener(
+    "click",
+    function() {
+
+        howScreen.classList.add("hidden");
+
+        homeScreen.classList.remove("hidden");
+
+    }
+);
+
+
+/* -------------------------
+   PLAY AGAIN
+   ------------------------- */
+
+playAgain.addEventListener(
+    "click",
+    function() {
+
+        resultScreen.classList.add("hidden");
+
+        startGame();
+
+    }
+);
+
+
+/* -------------------------
+   MAIN MENU
+   ------------------------- */
+
+homeButton.addEventListener(
+    "click",
+    function() {
+
+        resultScreen.classList.add("hidden");
+
+        homeScreen.classList.remove("hidden");
+
+    }
+);
+
 </script>
+
 </body>
 </html>
